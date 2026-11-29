@@ -1,17 +1,18 @@
 document.addEventListener("DOMContentLoaded", () => {
   const navbar = document.getElementById("navbar");
   const scrollBtn = document.getElementById("scroll");
-  const exploreTarget = document.getElementById("explore") || document.getElementById("footer");
+  const exploreTarget =
+    document.getElementById("explore") || document.getElementById("footer");
   const navToggle = document.getElementById("nav-toggle");
   const navMenu = document.getElementById("nav-menu");
+  const heroDock = document.getElementById("hero-dock");
+  const heroDockClose = document.getElementById("hero-dock-close");
+  const heroDockReopen = document.getElementById("hero-dock-reopen");
 
   const onScroll = () => {
     const y = window.scrollY || window.pageYOffset;
     if (navbar) {
       navbar.classList.toggle("is-scrolled", y > 24);
-    }
-    if (scrollBtn) {
-      scrollBtn.classList.toggle("is-hidden", y > 120);
     }
   };
 
@@ -21,6 +22,18 @@ document.addEventListener("DOMContentLoaded", () => {
   if (scrollBtn && exploreTarget) {
     scrollBtn.addEventListener("click", () => {
       exploreTarget.scrollIntoView({ behavior: "smooth" });
+    });
+  }
+
+  if (heroDock && heroDockClose && heroDockReopen) {
+    heroDockClose.addEventListener("click", () => {
+      heroDock.classList.add("is-closed");
+      heroDockReopen.hidden = false;
+    });
+
+    heroDockReopen.addEventListener("click", () => {
+      heroDock.classList.remove("is-closed");
+      heroDockReopen.hidden = true;
     });
   }
 

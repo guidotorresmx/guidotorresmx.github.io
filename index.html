@@ -23,7 +23,7 @@
       defer
     ></script>
     <script defer src="./js/scrolling.js"></script>
-    <script type="module" crossorigin src="./assets/index.11eaa61f.js"></script>
+    <script type="module" src="./assets/logo-scene.js"></script>
   </head>
 
   <body>
@@ -91,61 +91,79 @@
 
       <main>
         <section id="section-intro" aria-label="Interactive 3D hero">
-          <div class="layer back">
+          <div class="logo-stage">
             <canvas class="webgl" id="anim"></canvas>
           </div>
 
-          <div class="hero-overlay">
-            <div class="hero-card">
-              <div class="hero-badge">
-                <span class="hero-badge-dot" aria-hidden="true"></span>
-                <span>Back-end Engineer &amp; Creative Web Developer</span>
-              </div>
+          <div class="hero-dock" id="hero-dock" role="region" aria-label="Intro bar">
+            <div class="hero-dock-info">
               <h1 class="hero-title">
-                Hi, I'm <span class="text-gradient">Marco Guido</span>
+                Marco <span class="text-gradient">Guido</span>
               </h1>
               <p class="hero-subtitle">
-                Building resilient backend architectures in Python &amp; C++, cloud
-                pipelines, and interactive 3D experiences on the web.
+                Back-end Engineer &amp; Interactive Web · Drag to orbit, click to spin
               </p>
-              <div class="hero-actions">
-                <a class="btn btn-primary" href="./resume">
-                  <span>View Resume</span>
-                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                </a>
-                <a class="btn btn-secondary" href="./landing/">
-                  <span>Interactive Demo</span>
-                </a>
-                <a class="btn btn-secondary" href="./blog/">
-                  <span>Read Blog</span>
-                </a>
-              </div>
-              <p class="hero-hint">Drag anywhere on the canvas to orbit the 3D logo</p>
+            </div>
+            <div class="hero-dock-actions">
+              <a class="btn btn-primary" href="./resume">Resume</a>
+              <a class="btn btn-secondary" href="./landing/">Demo</a>
+              <a class="btn btn-secondary" href="./blog/">Blog</a>
+              <button
+                class="dock-icon-btn"
+                id="scroll"
+                type="button"
+                aria-label="Scroll to explore sections"
+                title="Scroll down"
+              >
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <button
+                class="dock-icon-btn dock-close-btn"
+                id="hero-dock-close"
+                type="button"
+                aria-label="Close intro bar"
+                title="Close"
+              >
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
             </div>
           </div>
 
-          <div class="scroll-container">
-            <button
-              id="scroll"
-              type="button"
-              aria-label="Scroll to explore sections"
-              title="Scroll down"
-            >
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </button>
-          </div>
+          <button
+            class="dock-reopen-btn"
+            id="hero-dock-reopen"
+            type="button"
+            aria-label="Show intro bar"
+            title="Show info"
+            hidden
+          >
+            Info
+          </button>
         </section>
 
         <section class="explore-section" id="explore" aria-labelledby="explore-heading">

@@ -1,160 +1,302 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title>guidotorres.mx</title>
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width= device-width, initial-scale=1.0" />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css"
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Marco Guido — guidotorres.mx</title>
+    <meta
+      name="description"
+      content="Marco Guido — Software engineer building backend systems, cloud pipelines, and interactive 3D web experiences."
     />
+    <link rel="icon" href="./assets/logo.cf5d1a9d.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
-      href="https://fonts.googleapis.com/icon?family=Material+Icons"
     />
-    <link
-      rel="stylesheet"
-      href="https://code.getmdl.io/1.3.0/material.indigo-pink.min.css"
-    />
-    <link rel="icon" href="/assets/logo.cf5d1a9d.svg" type="image/icon type" />
+    <link rel="stylesheet" href="./css/site.css" />
     <script
       src="https://kit.fontawesome.com/3db42f4d76.js"
       crossorigin="anonymous"
-    ></script>
-    <script
-      defer=""
-      src="https://code.getmdl.io/1.3.0/material.min.js"
+      defer
     ></script>
     <script defer src="./js/scrolling.js"></script>
     <script type="module" crossorigin src="./assets/index.11eaa61f.js"></script>
-    <link rel="stylesheet" href="./assets/index.0ad24b42.css" />
   </head>
 
   <body>
+    <div class="ambient-backdrop" aria-hidden="true"></div>
+
     <div id="page-container">
-      <header></header>
-      <nav
-        class="navbar navbar-expand-lg navbar-dark container-fluid"
-        id="navbar"
-      >
-        <img
-          class="img-fluid rounded float-start"
-          src="./assets/logo.cf5d1a9d.svg"
-          alt="logo"
-          onError="this.onerror=null;this.src='./assets/img/logo.svg';"
-        /><a class="navbar-brand" href="#">guidotorresmx</a
-        ><button
-          class="navbar-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarSupportedContent"
-          aria-controls="navbarSupportedContent"
-          aria-expanded="false"
-          aria-label="Toggle navigation"
-        >
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarSupportedContent">
-          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-            <li class="nav-item">
-              <a class="nav-link" href="./blog/">Blog</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="./blog/about/">About</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="./resume">Resume</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="./landing/">Demo</a>
-            </li>
+      <nav class="site-nav" id="navbar" aria-label="Main navigation">
+        <div class="nav-inner">
+          <a class="nav-brand" href="#">
+            <img
+              class="nav-logo"
+              src="./assets/logo.cf5d1a9d.svg"
+              alt="Marco Guido logo"
+              onerror="this.onerror=null;this.src='./assets/logo.svg';"
+            />
+            <span>guidotorresmx</span>
+          </a>
+
+          <button
+            class="nav-toggle"
+            id="nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="nav-menu"
+            aria-label="Toggle navigation menu"
+          >
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+          </button>
+
+          <ul class="nav-links" id="nav-menu">
+            <li><a class="nav-link" href="./blog/">Blog</a></li>
+            <li><a class="nav-link" href="./blog/about/">About</a></li>
+            <li><a class="nav-link" href="./resume">Resume</a></li>
+            <li><a class="nav-link nav-link--cta" href="./landing/">Demo</a></li>
           </ul>
         </div>
       </nav>
-      <div class="scroll-container">
-        <div id="scroll"></div>
-      </div>
+
       <main>
-        <section id="section-intro">
+        <section id="section-intro" aria-label="Interactive 3D hero">
           <div class="layer back">
             <canvas class="webgl" id="anim"></canvas>
           </div>
-        </section>
-        <section id="section-about">
-          <div class="layer back">
-            <img src="./assets/one.4ab908f4.jpg" alt="celestial body one" />
+
+          <div class="hero-overlay">
+            <div class="hero-card">
+              <div class="hero-badge">
+                <span class="hero-badge-dot" aria-hidden="true"></span>
+                <span>Back-end Engineer &amp; Creative Web Developer</span>
+              </div>
+              <h1 class="hero-title">
+                Hi, I'm <span class="text-gradient">Marco Guido</span>
+              </h1>
+              <p class="hero-subtitle">
+                Building resilient backend architectures in Python &amp; C++, cloud
+                pipelines, and interactive 3D experiences on the web.
+              </p>
+              <div class="hero-actions">
+                <a class="btn btn-primary" href="./resume">
+                  <span>View Resume</span>
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+                <a class="btn btn-secondary" href="./landing/">
+                  <span>Interactive Demo</span>
+                </a>
+                <a class="btn btn-secondary" href="./blog/">
+                  <span>Read Blog</span>
+                </a>
+              </div>
+              <p class="hero-hint">Drag anywhere on the canvas to orbit the 3D logo</p>
+            </div>
+          </div>
+
+          <div class="scroll-container">
+            <button
+              id="scroll"
+              type="button"
+              aria-label="Scroll to explore sections"
+              title="Scroll down"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
           </div>
         </section>
-        <section id="section-demos">
-          <div class="layer back">
-            <img src="./assets/two.8ab2a0e2.jpg" alt="celestial body two" />
+
+        <section class="explore-section" id="explore" aria-labelledby="explore-heading">
+          <div class="section-header reveal">
+            <p class="section-eyebrow">Explore</p>
+            <h2 class="section-title" id="explore-heading">
+              Projects, writing &amp; background
+            </h2>
+            <p class="section-desc">
+              Jump directly into my interactive resume, experimental web demos, or
+              technical writing.
+            </p>
           </div>
-        </section>
-        <section id="section-posts">
-          <div class="layer back">
-            <img src="./assets/three.e6a0328c.jpg" alt="celestial body three" />
+
+          <div class="cards-grid">
+            <a class="dest-card reveal" href="./resume">
+              <div>
+                <div class="dest-card-icon">
+                  <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
+                </div>
+                <h3 style="margin-top: 16px">Resume</h3>
+                <p>
+                  Experience in Python, C++, Kubernetes, AWS/Azure, and downloadable
+                  PDF resume.
+                </p>
+              </div>
+              <span class="dest-card-link">
+                Open resume <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </span>
+            </a>
+
+            <a class="dest-card dest-card--violet reveal" href="./landing/">
+              <div>
+                <div class="dest-card-icon">
+                  <i class="fa-solid fa-cubes" aria-hidden="true"></i>
+                </div>
+                <h3 style="margin-top: 16px">Interactive Grid Demo</h3>
+                <p>
+                  Staggered tile wave animations and ambient gradient shaders built
+                  with Anime.js and Sass.
+                </p>
+              </div>
+              <span class="dest-card-link">
+                Launch demo <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </span>
+            </a>
+
+            <a class="dest-card reveal" href="./blog/">
+              <div>
+                <div class="dest-card-icon">
+                  <i class="fa-solid fa-pen-nib" aria-hidden="true"></i>
+                </div>
+                <h3 style="margin-top: 16px">Blog</h3>
+                <p>
+                  Notes on software engineering, architecture, embedded systems, and
+                  web experiments.
+                </p>
+              </div>
+              <span class="dest-card-link">
+                Read articles <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </span>
+            </a>
+
+            <a class="dest-card dest-card--violet reveal" href="./blog/about/">
+              <div>
+                <div class="dest-card-icon">
+                  <i class="fa-solid fa-user-astronaut" aria-hidden="true"></i>
+                </div>
+                <h3 style="margin-top: 16px">About Me</h3>
+                <p>
+                  Electrical &amp; computer engineering roots paired with modern
+                  full-stack and cloud development.
+                </p>
+              </div>
+              <span class="dest-card-link">
+                Learn more <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </span>
+            </a>
           </div>
         </section>
       </main>
-      <footer
-        class="footer bg-dark is-flex is-flex-direction-column is-align-items-center is-flex-shrink-0 is-family-serif"
-        id="footer"
-      >
-        <div
-          class="d-flex flex-column bd-highlight mb-3 justify-content-evenly min-100"
-        >
-          <div class="container">
-            <span class="text-muted">
-              <p>
-                <a title="twitter" href="//twitter.com/guidotorresmx"
-                  ><i class="fa fa-brands fa-twitter icon"></i></a
-                ><!-- Github--><a
-                  title="github"
-                  href="//github.com/guidotorresmx"
-                  ><i class="fa fa-brands fa-github icon"></i></a
-                ><!-- Ins--><a
-                  title="instagram"
-                  href="//www.instagram.com/guidotorresmx"
-                  ><i class="fa fa-brands fa-instagram icon"></i></a
-                ><!-- Linkedin--><a
-                  title="linkedin"
-                  href="//www.linkedin.com/in/guidotorresmx"
-                  ><i class="fa fa-brands fa-linkedin icon"></i></a
-                ><!-- Facebook--><a
-                  title="facebook"
-                  href="//www.facebook.com/guidotorresmx"
-                  ><i class="fa fa-brands fa-facebook icon"></i></a
-                ><!-- Mail--><a title="mail" href="mailto:marco@guidotorres.mx"
-                  ><i class="fa fa-solid fa-envelope-open icon"></i></a
-                ><!-- Whatsapp--><a title="whatsapp" href="//wa.me/16479066194"
-                  ><i class="fa fa-brands fa-whatsapp icon"></i></a
-                ><!-- Telegram--><a title="telegram" href="//t.me/guidotorresmx"
-                  ><i class="fa fa-brands fa-telegram icon"></i></a
-                ><br />2022. guidotorresmx. All rights unreserved. Created by
-                <a href="https://github.com/guidotorresmx">@guidotorresmx</a>.
-                Source code can be found at
-                <a href="https://github.com/guidotorresmx/">@guidotorresmx</a>
-                This website uses Three.JS.
-              </p>
-            </span>
+
+      <footer class="site-footer" id="footer">
+        <div class="footer-inner">
+          <div class="social-list" aria-label="Social links">
+            <a
+              class="social-btn"
+              title="GitHub"
+              aria-label="GitHub"
+              target="_blank"
+              rel="noopener noreferrer"
+              href="https://github.com/guidotorresmx"
+            >
+              <i class="fa-brands fa-github" aria-hidden="true"></i>
+            </a>
+            <a
+              class="social-btn"
+              title="LinkedIn"
+              aria-label="LinkedIn"
+              target="_blank"
+              rel="noopener noreferrer"
+              href="https://www.linkedin.com/in/guidotorresmx"
+            >
+              <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+            </a>
+            <a
+              class="social-btn"
+              title="Twitter"
+              aria-label="Twitter"
+              target="_blank"
+              rel="noopener noreferrer"
+              href="https://twitter.com/guidotorresmx"
+            >
+              <i class="fa-brands fa-twitter" aria-hidden="true"></i>
+            </a>
+            <a
+              class="social-btn"
+              title="Instagram"
+              aria-label="Instagram"
+              target="_blank"
+              rel="noopener noreferrer"
+              href="https://www.instagram.com/guidotorresmx"
+            >
+              <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+            </a>
+            <a
+              class="social-btn"
+              title="Facebook"
+              aria-label="Facebook"
+              target="_blank"
+              rel="noopener noreferrer"
+              href="https://www.facebook.com/guidotorresmx"
+            >
+              <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+            </a>
+            <a
+              class="social-btn"
+              title="Email"
+              aria-label="Email"
+              href="mailto:marco@guidotorres.mx"
+            >
+              <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+            </a>
+            <a
+              class="social-btn"
+              title="WhatsApp"
+              aria-label="WhatsApp"
+              target="_blank"
+              rel="noopener noreferrer"
+              href="https://wa.me/16479066194"
+            >
+              <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+            </a>
+            <a
+              class="social-btn"
+              title="Telegram"
+              aria-label="Telegram"
+              target="_blank"
+              rel="noopener noreferrer"
+              href="https://t.me/guidotorresmx"
+            >
+              <i class="fa-brands fa-telegram" aria-hidden="true"></i>
+            </a>
           </div>
+
+          <p class="footer-meta">
+            guidotorresmx · Created by
+            <a
+              href="https://github.com/guidotorresmx"
+              target="_blank"
+              rel="noopener noreferrer"
+              >@guidotorresmx</a
+            >. Powered by Three.js.
+          </p>
         </div>
       </footer>
     </div>
-    <script
-      src="https://code.jquery.com/jquery-3.2.1.slim.min.js"
-      integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN"
-      crossorigin="anonymous"
-    ></script>
-    <script
-      src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js"
-      integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
-      crossorigin="anonymous"
-    ></script>
-    <script
-      src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.min.js"
-      crossorigin="anonymous"
-    ></script>
   </body>
 </html>

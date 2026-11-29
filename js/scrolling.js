@@ -37,6 +37,13 @@ document.addEventListener("DOMContentLoaded", () => {
         navMenu.classList.remove("is-open");
       });
     });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        navToggle.setAttribute("aria-expanded", "false");
+        navMenu.classList.remove("is-open");
+      }
+    });
   }
 
   // Reveal cards smoothly on scroll

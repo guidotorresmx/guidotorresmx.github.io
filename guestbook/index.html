@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guestbook — Live Supabase Wall | guidotorres.mx</title>
+    <meta
+      name="description"
+      content="Dynamic guestbook and live community notes powered by self-hosted Supabase on astrea."
+    />
+    <link rel="icon" href="/assets/logo.cf5d1a9d.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/site.css" />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"
+    ></script>
+    <script defer src="/js/scrolling.js"></script>
+    <script defer src="/js/guestbook.js"></script>
+  </head>
+
+  <body>
+    <div class="ambient-backdrop" aria-hidden="true"></div>
+
+    <div id="page-container">
+      <nav class="site-nav" id="navbar" aria-label="Main navigation">
+        <div class="nav-inner">
+          <a class="nav-brand" href="/">
+            <svg
+              id="logo-brand"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 500 411"
+              aria-hidden="true"
+            >
+              <g id="gt">
+                <path
+                  fill="#f58a78"
+                  d="M387.42,93,491.91,57.74a11.88,11.88,0,0,0,7.46-15.06l-6.68-19.82a11.88,11.88,0,0,0-15.06-7.46L361.88,54.45,319.54,68.73,256.35,90.05a11.75,11.75,0,0,1-10.94-1.77C204.61,56.67,152.94,44.77,104.74,61c-81.84,27.61-122.6,125.81-91,219.34S137.17,427.34,219,399.73c32.74-11,58.88-33.39,76.46-62.2,5.22-8.54,18.11-6.95,21.3,2.53h0a11.88,11.88,0,0,0,15.06,7.46l19.82-6.68a11.88,11.88,0,0,0,7.46-15.06L309.57,179a11.88,11.88,0,0,0-15.06-7.46L147.68,221a11.88,11.88,0,0,0-7.46,15.06l6.68,19.82A11.88,11.88,0,0,0,162,263.36l98.36-33.18A11.87,11.87,0,0,1,276,241c1.4,53.45-25.76,101-71.29,116.41-58.45,19.72-125-21.16-148.69-91.3s4.54-143,63-162.72c39.84-13.44,83.45,1.27,114.68,34.21a11.87,11.87,0,0,0,12.39,3.09l37.35-12.6,39.13-13.2a11.88,11.88,0,0,1,15.05,7.46l39.05,115.75L430,396.17a11.88,11.88,0,0,0,15.06,7.46l19.82-6.69a11.87,11.87,0,0,0,7.46-15.05L419,223.8,380,108A11.88,11.88,0,0,1,387.42,93Z"
+                />
+              </g>
+              <g id="arrow1">
+                <path
+                  fill="#9477f5"
+                  d="M112.16,292.7l6.69,19.82A11.88,11.88,0,0,0,133.9,320l104.5-35.25a11.88,11.88,0,0,1,15.06,7.46l35.25,104.49a11.88,11.88,0,0,0,15.05,7.46l19.83-6.68a11.89,11.89,0,0,0,7.46-15.06L281.51,235.57a11.88,11.88,0,0,0-15.05-7.46L119.62,277.64A11.88,11.88,0,0,0,112.16,292.7Z"
+                />
+              </g>
+              <g id="arrow2">
+                <path
+                  fill="#825ff5"
+                  d="M168.27,179.46,175,199.28a11.88,11.88,0,0,0,15,7.46l104.5-35.25A11.88,11.88,0,0,1,309.57,179l35.25,104.49a11.88,11.88,0,0,0,15.05,7.46l19.83-6.68a11.9,11.9,0,0,0,7.46-15.06L337.62,122.33a11.88,11.88,0,0,0-15.05-7.46L175.73,164.4A11.88,11.88,0,0,0,168.27,179.46Z"
+                />
+              </g>
+              <g id="arrow3">
+                <path
+                  fill="#7047f5"
+                  d="M443.26,155.92,393.73,9.09a11.88,11.88,0,0,0-15.06-7.46L271.33,37.84,231.84,51.16a11.88,11.88,0,0,0-7.46,15.06l3.4,10.08a174.84,174.84,0,0,1,17.63,12,11.75,11.75,0,0,0,10.94,1.77L300.08,75.3l50.54-17a11.87,11.87,0,0,1,15.05,7.46L400.93,170.2A11.87,11.87,0,0,0,416,177.66L435.81,171A11.88,11.88,0,0,0,443.26,155.92Z"
+                />
+              </g>
+            </svg>
+            <span>guidotorresmx</span>
+          </a>
+
+          <button
+            class="nav-toggle"
+            id="nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="nav-menu"
+            aria-label="Toggle navigation menu"
+          >
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+          </button>
+
+          <ul class="nav-links" id="nav-menu">
+            <li><a class="nav-link" href="/blog/">Blog</a></li>
+            <li><a class="nav-link" href="/blog/about/">About</a></li>
+            <li><a class="nav-link" href="/resume">Resume</a></li>
+            <li><a class="nav-link" href="/landing/">Demo</a></li>
+            <li><a class="nav-link" href="/video/">Video</a></li>
+            <li>
+              <a
+                class="nav-link is-active"
+                href="/guestbook/"
+                aria-current="page"
+                >Guestbook</a
+              >
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      <main class="video-main">
+        <div class="video-shell">
+          <header class="video-header">
+            <div class="video-eyebrow">
+              <span class="video-dot" aria-hidden="true"></span>
+              <span>Self-Hosted Supabase · Live Postgres</span>
+            </div>
+            <h1 class="video-title">
+              Visitor <span class="text-gradient">Guestbook</span>
+            </h1>
+            <p class="video-subtitle">
+              A dynamic page backed by PostgreSQL + Supabase running on my home
+              Linux server (<code>astrea</code>). Leave a note below!
+            </p>
+          </header>
+
+          <section class="gb-status-bar" aria-live="polite">
+            <div class="gb-status-pill">
+              <span class="gb-status-dot" id="gb-status-dot"></span>
+              <span id="gb-status-text">Connecting to Supabase...</span>
+            </div>
+            <div class="gb-endpoint-row">
+              <code id="gb-endpoint-label"></code>
+              <button
+                type="button"
+                class="gb-mini-btn"
+                id="gb-config-toggle"
+                aria-expanded="false"
+              >
+                Endpoint
+              </button>
+              <button type="button" class="gb-mini-btn" id="gb-refresh-btn">
+                Refresh
+              </button>
+            </div>
+          </section>
+
+          <form class="gb-endpoint-drawer" id="gb-endpoint-drawer" hidden>
+            <label for="gb-url-input">
+              Supabase URL (saved locally in your browser):
+            </label>
+            <div class="gb-endpoint-controls">
+              <input
+                type="url"
+                id="gb-url-input"
+                placeholder="https://supabase.guidotorres.mx"
+                required
+              />
+              <button type="submit" class="btn btn-primary">Save</button>
+              <button type="button" class="btn btn-secondary" id="gb-url-reset">
+                Reset
+              </button>
+            </div>
+          </form>
+
+          <section class="gb-grid">
+            <form class="gb-card gb-form" id="gb-form">
+              <h2 class="gb-card-title">Sign the Guestbook</h2>
+
+              <div class="gb-field">
+                <label for="gb-name">Name</label>
+                <input
+                  id="gb-name"
+                  type="text"
+                  maxlength="60"
+                  placeholder="Marco Guido"
+                  required
+                />
+              </div>
+
+              <div class="gb-field">
+                <label for="gb-tag">Tag</label>
+                <select id="gb-tag">
+                  <option value="visitor">visitor</option>
+                  <option value="qa">qa / testing</option>
+                  <option value="dev">dev</option>
+                  <option value="idea">idea</option>
+                </select>
+              </div>
+
+              <div class="gb-field">
+                <div class="gb-label-row">
+                  <label for="gb-message">Message</label>
+                  <span class="gb-char-count" id="gb-char-count">0 / 400</span>
+                </div>
+                <textarea
+                  id="gb-message"
+                  rows="4"
+                  maxlength="400"
+                  placeholder="Say hi, share feedback, or drop a test note..."
+                  required
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="btn btn-primary gb-submit"
+                id="gb-submit-btn"
+              >
+                Post Message
+              </button>
+              <p class="gb-form-feedback" id="gb-form-feedback" role="status"></p>
+            </form>
+
+            <section class="gb-card gb-feed" aria-label="Guestbook entries">
+              <div class="gb-feed-head">
+                <h2 class="gb-card-title">Recent Notes</h2>
+                <div class="gb-filters" id="gb-filters">
+                  <button type="button" class="gb-filter is-active" data-tag="all">
+                    All
+                  </button>
+                  <button type="button" class="gb-filter" data-tag="visitor">
+                    visitor
+                  </button>
+                  <button type="button" class="gb-filter" data-tag="qa">
+                    qa
+                  </button>
+                  <button type="button" class="gb-filter" data-tag="dev">
+                    dev
+                  </button>
+                  <button type="button" class="gb-filter" data-tag="idea">
+                    idea
+                  </button>
+                </div>
+              </div>
+
+              <div class="gb-entries" id="gb-entries">
+                <p class="gb-empty">Loading notes from PostgreSQL...</p>
+              </div>
+            </section>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

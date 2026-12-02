@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Video — Marco Guido | guidotorres.mx</title>
+    <title>Constructivismo, Pragmatismo y Kant — Video | guidotorres.mx</title>
     <meta
       name="description"
-      content="Featured video showcase by Marco Guido — guidotorres.mx."
+      content="Video y notas filosóficas sobre el constructivismo, el pragmatismo y el giro epistemológico de Immanuel Kant."
     />
     <link rel="icon" href="/assets/logo.cf5d1a9d.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -17,11 +17,6 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/css/site.css" />
-    <script
-      src="https://kit.fontawesome.com/3db42f4d76.js"
-      crossorigin="anonymous"
-      defer
-    ></script>
     <script defer src="/js/scrolling.js"></script>
   </head>
 
@@ -98,24 +93,23 @@
           <header class="video-header">
             <div class="video-eyebrow">
               <span class="video-dot" aria-hidden="true"></span>
-              <span>Featured Video</span>
+              <span>Epistemología · Video</span>
             </div>
             <h1 class="video-title">
-              Video <span class="text-gradient">Showcase</span>
+              Constructivismo y <span class="text-gradient">Pragmatismo</span>
             </h1>
             <p class="video-subtitle">
-              Placeholder video ready to swap for your own MP4, WebM, YouTube,
-              or Vimeo embed.
+              De la síntesis crítica de Immanuel Kant a cómo construimos el
+              conocimiento y lo ponemos a prueba en la acción práctica.
             </p>
           </header>
 
-          <section class="video-card" aria-label="Video player">
+          <section class="video-card" aria-label="Reproductor de video">
             <div class="video-frame">
               <!--
-                Para reemplazar este video placeholder:
-                1) Archivo propio: coloca tu video en /assets/mi-video.mp4 y cambia el src de <source> abajo.
-                2) YouTube / Vimeo: reemplaza el bloque <video> por:
-                   <iframe class="video-player" src="https://www.youtube.com/embed/VIDEO_ID" title="Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                Para reemplazar el video:
+                - Archivo local: cambia el src por "/assets/tu-video.mp4"
+                - YouTube / Vimeo: sustituye <video> por un <iframe class="video-player" src="..." allowfullscreen></iframe>
               -->
               <video
                 class="video-player"
@@ -127,111 +121,64 @@
                   src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
                   type="video/mp4"
                 />
-                Your browser does not support the HTML5 video tag.
+                Tu navegador no soporta la reproducción de video HTML5.
               </video>
             </div>
-
-            <div class="video-meta">
-              <div>
-                <h2 class="video-meta-title">Placeholder Sample Clip</h2>
-                <p class="video-meta-desc">
-                  Edit <code>video/index.html</code> to point to your own video
-                  file or YouTube/Vimeo URL.
-                </p>
-              </div>
-              <div class="video-meta-actions">
-                <a class="btn btn-primary" href="/resume">Resume</a>
-                <a class="btn btn-secondary" href="/">Back to Home</a>
-              </div>
-            </div>
           </section>
+
+          <section
+            class="video-concepts"
+            aria-label="Referencias filosóficas del video"
+          >
+            <article class="concept-card">
+              <span class="concept-tag">Immanuel Kant</span>
+              <h2>El giro copernicano</h2>
+              <p>
+                En la <em>Crítica de la razón pura</em>, Kant planteó que el
+                conocimiento no consiste en reflejar pasivamente el mundo: la
+                mente ordena la experiencia mediante formas <em>a priori</em>
+                (espacio y tiempo) y categorías del entendimiento. Conocemos los
+                <strong>fenómenos</strong> estructurados por el sujeto, no la
+                cosa en sí (<em>noúmeno</em>).
+              </p>
+            </article>
+
+            <article class="concept-card concept-card--violet">
+              <span class="concept-tag">Constructivismo</span>
+              <h2>Conocer es construir</h2>
+              <p>
+                Heredero directo de la intuición kantiana —y desarrollado en la
+                epistemología y el aprendizaje por autores como Piaget y
+                Vygotsky—, el constructivismo afirma que el saber se edifica
+                activamente al reorganizar esquemas previos en diálogo con la
+                experiencia y el contexto social.
+              </p>
+            </article>
+
+            <article class="concept-card">
+              <span class="concept-tag">Pragmatismo</span>
+              <h2>La verdad en la práctica</h2>
+              <p>
+                Impulsado por Peirce, James y Dewey, el pragmatismo evalúa las
+                ideas por sus consecuencias observables y su utilidad para
+                resolver problemas concretos. Una hipótesis cobra sentido cuando
+                orienta la acción y resiste la prueba continua de la experiencia.
+              </p>
+            </article>
+          </section>
+
+          <blockquote class="video-synthesis">
+            <p>
+              «Los pensamientos sin contenido son vacíos; las intuiciones sin
+              conceptos son ciegas.»
+            </p>
+            <footer>
+              — Immanuel Kant · Puente entre la estructura activa del
+              constructivismo y la verificación práctica del pragmatismo.
+            </footer>
+          </blockquote>
         </div>
       </main>
-
-      <footer class="site-footer" id="footer">
-        <div class="footer-inner">
-          <div class="social-list" aria-label="Social links">
-            <a
-              class="social-btn"
-              title="GitHub"
-              aria-label="GitHub"
-              target="_blank"
-              rel="noopener noreferrer"
-              href="https://github.com/guidotorresmx"
-            >
-              <i class="fa-brands fa-github" aria-hidden="true"></i>
-            </a>
-            <a
-              class="social-btn"
-              title="LinkedIn"
-              aria-label="LinkedIn"
-              target="_blank"
-              rel="noopener noreferrer"
-              href="https://www.linkedin.com/in/guidotorresmx"
-            >
-              <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
-            </a>
-            <a
-              class="social-btn"
-              title="Twitter"
-              aria-label="Twitter"
-              target="_blank"
-              rel="noopener noreferrer"
-              href="https://twitter.com/guidotorresmx"
-            >
-              <i class="fa-brands fa-twitter" aria-hidden="true"></i>
-            </a>
-            <a
-              class="social-btn"
-              title="Instagram"
-              aria-label="Instagram"
-              target="_blank"
-              rel="noopener noreferrer"
-              href="https://www.instagram.com/guidotorresmx"
-            >
-              <i class="fa-brands fa-instagram" aria-hidden="true"></i>
-            </a>
-            <a
-              class="social-btn"
-              title="Facebook"
-              aria-label="Facebook"
-              target="_blank"
-              rel="noopener noreferrer"
-              href="https://www.facebook.com/guidotorresmx"
-            >
-              <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
-            </a>
-            <a
-              class="social-btn"
-              title="Email"
-              aria-label="Email"
-              href="mailto:marco@guidotorres.mx"
-            >
-              <i class="fa-solid fa-envelope" aria-hidden="true"></i>
-            </a>
-            <a
-              class="social-btn"
-              title="Telegram"
-              aria-label="Telegram"
-              target="_blank"
-              rel="noopener noreferrer"
-              href="https://t.me/guidotorresmx"
-            >
-              <i class="fa-brands fa-telegram" aria-hidden="true"></i>
-            </a>
-          </div>
-
-          <p class="footer-meta">
-            guidotorresmx · Created by
-            <a
-              href="https://github.com/guidotorresmx"
-              target="_blank"
-              rel="noopener noreferrer"
-              >@guidotorresmx</a
-            >.
-          </p>
-        </div>
-      </footer>
     </div>
   </body>
 </html>

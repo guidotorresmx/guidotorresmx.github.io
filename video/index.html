@@ -106,23 +106,14 @@
 
           <section class="video-card" aria-label="Reproductor de video">
             <div class="video-frame">
-              <!--
-                Para reemplazar el video:
-                - Archivo local: cambia el src por "/assets/tu-video.mp4"
-                - YouTube / Vimeo: sustituye <video> por un <iframe class="video-player" src="..." allowfullscreen></iframe>
-              -->
-              <video
+              <iframe
                 class="video-player"
-                controls
-                playsinline
-                preload="metadata"
-              >
-                <source
-                  src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
-                  type="video/mp4"
-                />
-                Tu navegador no soporta la reproducción de video HTML5.
-              </video>
+                src="https://www.youtube.com/embed/Hke66OHxmFA?rel=0"
+                title="Constructivismo, Pragmatismo y Kant"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+              ></iframe>
             </div>
           </section>
 

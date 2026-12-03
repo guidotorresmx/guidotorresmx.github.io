@@ -1336,3 +1336,62 @@ canvas#anim.webgl:active {
     grid-template-columns: 1fr;
   }
 }
+
+.pt-auth-card {
+  max-width: 440px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.pt-auth-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.pt-protected {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pt-protected[hidden],
+.pt-auth-card[hidden] {
+  display: none;
+}
+
+.pt-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pt-stat {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(7, 10, 18, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pt-stat span {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.pt-stat strong {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--text-primary);
+}
+
+@media (max-width: 680px) {
+  .pt-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

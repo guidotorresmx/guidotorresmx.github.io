@@ -1,9 +1,17 @@
 /* ==========================================================================
    guidotorres.mx — Canonical Shared Navbar (<site-nav>)
+   Self-contained fallbacks ensure compatibility with Bulma/Hexo/Parcel sites.
    ========================================================================== */
 
 site-nav {
   display: block;
+}
+
+site-nav,
+site-nav *,
+site-nav *::before,
+site-nav *::after {
+  box-sizing: border-box;
 }
 
 .site-nav {
@@ -15,10 +23,10 @@ site-nav {
   height: var(--nav-height, 68px);
   display: flex;
   align-items: center;
-  background: rgba(7, 8, 13, 0.74);
+  background: rgba(7, 8, 13, 0.78);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.08));
   transition: background-color 0.25s ease, border-color 0.25s ease,
     box-shadow 0.25s ease;
 }
@@ -45,17 +53,17 @@ site-nav {
   display: inline-flex;
   align-items: center;
   gap: 11px;
-  font-family: var(--font-display);
+  font-family: var(--font-display, "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif);
   font-weight: 700;
   font-size: 1.06rem;
   letter-spacing: -0.02em;
-  color: var(--text-primary);
+  color: var(--text-primary, #f5f7ff);
   text-decoration: none;
   transition: opacity 0.2s ease;
 }
 
 .nav-brand:hover {
-  color: var(--text-primary);
+  color: var(--text-primary, #f5f7ff);
 }
 
 .nav-brand #logo-brand {
@@ -104,6 +112,7 @@ site-nav {
 
 .nav-group {
   position: relative;
+  list-style: none;
 }
 
 .nav-link {
@@ -112,14 +121,15 @@ site-nav {
   gap: 6px;
   padding: 8px 15px;
   border-radius: 999px;
-  font-family: var(--font-sans);
+  font-family: var(--font-sans, "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
   font-size: 0.92rem;
   font-weight: 500;
   line-height: 1.25;
-  color: var(--text-secondary);
+  color: var(--text-secondary, #a2a8bd);
   background: transparent;
   border: 1px solid transparent;
   cursor: pointer;
+  text-decoration: none;
   transition: color 0.2s ease, background-color 0.2s ease,
     border-color 0.2s ease;
 }
@@ -127,13 +137,13 @@ site-nav {
 .nav-link:hover,
 .nav-link:focus-visible,
 .nav-group.is-open > .nav-dropdown-trigger {
-  color: var(--text-primary);
+  color: var(--text-primary, #f5f7ff);
   background: rgba(255, 255, 255, 0.07);
   outline: none;
 }
 
 .nav-link.is-active {
-  color: var(--text-primary);
+  color: var(--text-primary, #f5f7ff);
   background: rgba(148, 119, 245, 0.16);
   border-color: rgba(148, 119, 245, 0.38);
 }
@@ -168,7 +178,7 @@ site-nav {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-md, 14px);
   background: #0b0d16;
   border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow: 0 22px 48px rgba(0, 0, 0, 0.65),
@@ -198,6 +208,12 @@ site-nav {
   transform: translateY(0) scale(1);
 }
 
+.nav-dropdown li {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
 .nav-dropdown-link {
   display: flex;
   flex-direction: column;
@@ -205,6 +221,7 @@ site-nav {
   padding: 10px 12px;
   border-radius: 10px;
   border: 1px solid transparent;
+  text-decoration: none;
   transition: background-color 0.18s ease, border-color 0.18s ease,
     color 0.18s ease;
 }
@@ -227,30 +244,30 @@ site-nav {
 }
 
 .nav-dropdown-title {
-  font-family: var(--font-sans);
+  font-family: var(--font-sans, "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
   font-size: 0.9rem;
   font-weight: 600;
   line-height: 1.25;
-  color: var(--text-primary);
+  color: var(--text-primary, #f5f7ff);
 }
 
 .nav-dropdown-link:hover .nav-dropdown-title {
-  color: var(--accent-coral);
+  color: var(--accent-coral, #f58a78);
 }
 
 .nav-dropdown-link.is-active .nav-dropdown-title {
-  color: var(--text-primary);
+  color: var(--text-primary, #f5f7ff);
 }
 
 .nav-dropdown-desc {
   font-size: 0.78rem;
   line-height: 1.35;
-  color: var(--text-muted);
+  color: var(--text-muted, #6f768c);
 }
 
 .nav-dropdown-link:hover .nav-dropdown-desc,
 .nav-dropdown-link.is-active .nav-dropdown-desc {
-  color: var(--text-secondary);
+  color: var(--text-secondary, #a2a8bd);
 }
 
 .nav-toggle {
@@ -258,9 +275,9 @@ site-nav {
   width: 42px;
   height: 42px;
   border-radius: 10px;
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.08));
   background: rgba(255, 255, 255, 0.04);
-  color: var(--text-primary);
+  color: var(--text-primary, #f5f7ff);
   cursor: pointer;
   align-items: center;
   justify-content: center;
@@ -271,7 +288,7 @@ site-nav {
 
 .nav-toggle:hover {
   background: rgba(255, 255, 255, 0.1);
-  border-color: var(--border-strong);
+  border-color: var(--border-strong, rgba(255, 255, 255, 0.16));
 }
 
 .nav-toggle-bar {
@@ -310,7 +327,7 @@ site-nav {
     align-items: stretch;
     gap: 8px;
     padding: 14px;
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-md, 14px);
     background: #0b0d16;
     border: 1px solid rgba(255, 255, 255, 0.14);
     box-shadow: 0 24px 48px rgba(0, 0, 0, 0.7);
@@ -355,5 +372,12 @@ site-nav {
 
   .nav-group.is-open > .nav-dropdown {
     display: flex;
+  }
+}
+
+@media print {
+  site-nav,
+  .site-nav {
+    display: none !important;
   }
 }

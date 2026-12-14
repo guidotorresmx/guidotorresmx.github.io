@@ -6,7 +6,7 @@
       tag: "Networking",
       description:
         "IPv4 subnetting, wildcard mask, host range, and interactive 32-bit binary grid.",
-      src: "https://www.guidotorres.mx/utils/netmask/?embed=1",
+      src: "https://www.guidotorres.mx/utils/netmask/?embed=1&v=2",
       standalone: "https://www.guidotorres.mx/utils/netmask/",
     },
     {
@@ -15,7 +15,7 @@
       tag: "Systems",
       description:
         "Interactive binary, octal, decimal, and hex converter with clickable bit grid, two's complement, and bitwise ops.",
-      src: "https://www.guidotorres.mx/utils/base-converter/?embed=1",
+      src: "https://www.guidotorres.mx/utils/base-converter/?embed=1&v=2",
       standalone: "https://www.guidotorres.mx/utils/base-converter/",
     },
   ];
@@ -31,6 +31,8 @@
 
   countEl.textContent = String(UTILS.length);
 
+  let lastAppliedHeight = 0;
+
   const selectUtil = (utilId) => {
     const util = UTILS.find((u) => u.id === utilId) || UTILS[0];
     if (!util) return;
@@ -39,6 +41,7 @@
     descEl.textContent = util.description;
     standaloneEl.href = util.standalone;
     frameEl.title = util.title;
+    lastAppliedHeight = 0;
     frameEl.style.height = "";
     frameEl.src = util.src;
 
@@ -73,7 +76,17 @@
       event.data.type === "util-resize" &&
       typeof event.data.height === "number"
     ) {
-      frameEl.style.height = `${Math.max(520, event.data.height + 16)}px`;
+      const reported = Math.ceil(event.data.height);
+      if (
+        reported <= 0 ||
+        Math.abs(reported - lastAppliedHeight) <= 4 ||
+        Math.abs(reported - frameEl.clientHeight) <= 4
+      ) {
+        return;
+      }
+      const nextHeight = Math.max(520, Math.min(reported + 16, 4000));
+      lastAppliedHeight = nextHeight;
+      frameEl.style.height = `${nextHeight}px`;
     }
   });
 

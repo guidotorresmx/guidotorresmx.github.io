@@ -39,6 +39,7 @@
     descEl.textContent = util.description;
     standaloneEl.href = util.standalone;
     frameEl.title = util.title;
+    frameEl.style.height = "";
     frameEl.src = util.src;
 
     if (window.location.hash !== `#${util.id}`) {

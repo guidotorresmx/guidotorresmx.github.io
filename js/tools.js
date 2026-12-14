@@ -9,6 +9,15 @@
       src: "https://www.guidotorres.mx/utils/netmask/?embed=1",
       standalone: "https://www.guidotorres.mx/utils/netmask/",
     },
+    {
+      id: "base-converter",
+      title: "Base Converter (BIN · OCT · DEC · HEX)",
+      tag: "Systems",
+      description:
+        "Interactive binary, octal, decimal, and hex converter with clickable bit grid, two's complement, and bitwise ops.",
+      src: "https://www.guidotorres.mx/utils/base-converter/?embed=1",
+      standalone: "https://www.guidotorres.mx/utils/base-converter/",
+    },
   ];
 
   const listEl = document.getElementById("tools-list");

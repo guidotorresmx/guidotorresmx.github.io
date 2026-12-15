@@ -125,7 +125,7 @@
         typeof event.data.height === "number" &&
         event.data.height > 200
       ) {
-        embedFrame.style.height = `${Math.ceil(event.data.height) + 8}px`;
+        embedFrame.style.height = `${Math.ceil(event.data.height)}px`;
       }
     } catch {
       // Ignore

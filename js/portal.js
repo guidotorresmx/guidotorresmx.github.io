@@ -35,6 +35,7 @@
   const passwordInput = document.getElementById("pt-password");
   const authSubmit = document.getElementById("pt-auth-submit");
   const authFeedback = document.getElementById("pt-auth-feedback");
+  const cfOidcBtn = document.getElementById("pt-cf-oidc-btn");
 
   const statsGrid = document.getElementById("pt-stats-grid");
   const refreshStatsBtn = document.getElementById("pt-refresh-stats");
@@ -50,10 +51,16 @@
   let client = null;
   let currentSession = null;
 
-  const getUrls = () => ({
-    sb: (localStorage.getItem(SB_KEY) || DEFAULT_SB).replace(/\/+$/, ""),
-    api: (localStorage.getItem(API_KEY) || DEFAULT_API).replace(/\/+$/, ""),
-  });
+  const getUrls = () => {
+    const storedSb = localStorage.getItem(SB_KEY);
+    if (storedSb === "https://supabase.guidotorres.mx") {
+      localStorage.removeItem(SB_KEY);
+    }
+    return {
+      sb: (localStorage.getItem(SB_KEY) || DEFAULT_SB).replace(/\/+$/, ""),
+      api: (localStorage.getItem(API_KEY) || DEFAULT_API).replace(/\/+$/, ""),
+    };
+  };
 
   const setStatus = (state, text) => {
     statusDot.className = `gb-status-dot is-${state}`;
@@ -83,6 +90,9 @@
       return null;
     }
     client = window.supabase.createClient(sb, SUPABASE_ANON_KEY);
+    client.auth.onAuthStateChange((_event, session) => {
+      if (session) renderAuthState(session);
+    });
     return client;
   };
 
@@ -163,6 +173,32 @@
       setStatus("pending", "Sign in required to access private content");
     }
   };
+
+  if (cfOidcBtn) {
+    cfOidcBtn.addEventListener("click", async () => {
+      if (!client) initClient();
+      if (!client) return;
+      cfOidcBtn.disabled = true;
+      authFeedback.textContent = "";
+      authFeedback.className = "gb-form-feedback";
+      try {
+        const redirectTo = window.location.origin + window.location.pathname;
+        const { error } = await client.auth.signInWithOAuth({
+          provider: "custom:cloudflare",
+          options: {
+            redirectTo,
+            scopes: "openid email profile",
+          },
+        });
+        if (error) throw error;
+      } catch (err) {
+        authFeedback.textContent =
+          err.message || "Cloudflare OIDC sign-in failed.";
+        authFeedback.classList.add("is-err");
+        cfOidcBtn.disabled = false;
+      }
+    });
+  }
 
   tabSignin.addEventListener("click", () => {
     authMode = "signin";

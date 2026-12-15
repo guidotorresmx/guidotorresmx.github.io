@@ -30,6 +30,7 @@
   const passwordInput = document.getElementById("st-password");
   const authSubmit = document.getElementById("st-auth-submit");
   const authFeedback = document.getElementById("st-auth-feedback");
+  const cfOidcBtn = document.getElementById("st-cf-oidc-btn");
   const embedFrame = document.getElementById("st-embed-frame");
 
   let authMode = "signin";
@@ -128,6 +129,32 @@
   embedFrame.addEventListener("load", () => {
     sendAuthToIframe();
   });
+
+  if (cfOidcBtn) {
+    cfOidcBtn.addEventListener("click", async () => {
+      if (!client) initClient();
+      if (!client) return;
+      cfOidcBtn.disabled = true;
+      authFeedback.textContent = "";
+      authFeedback.className = "gb-form-feedback";
+      try {
+        const redirectTo = window.location.origin + window.location.pathname;
+        const { error } = await client.auth.signInWithOAuth({
+          provider: "custom:cloudflare",
+          options: {
+            redirectTo,
+            scopes: "openid email profile",
+          },
+        });
+        if (error) throw error;
+      } catch (err) {
+        authFeedback.textContent =
+          err.message || "Cloudflare OIDC sign-in failed.";
+        authFeedback.classList.add("is-err");
+        cfOidcBtn.disabled = false;
+      }
+    });
+  }
 
   tabSignin.addEventListener("click", () => {
     authMode = "signin";

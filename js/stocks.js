@@ -117,9 +117,15 @@
   window.addEventListener("message", (event) => {
     try {
       const expectedOrigin = new URL(getGatewayUrl()).origin;
-      if (event.origin !== expectedOrigin) return;
-      if (event.data && event.data.type === "STOCK_EMBED_READY") {
+      if (event.origin !== expectedOrigin || !event.data) return;
+      if (event.data.type === "STOCK_EMBED_READY") {
         sendAuthToIframe();
+      } else if (
+        event.data.type === "STOCK_EMBED_RESIZE" &&
+        typeof event.data.height === "number" &&
+        event.data.height > 200
+      ) {
+        embedFrame.style.height = `${Math.ceil(event.data.height) + 8}px`;
       }
     } catch {
       // Ignore

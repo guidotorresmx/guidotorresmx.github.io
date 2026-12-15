@@ -12,7 +12,7 @@
 
   const DEFAULT_SB = isLocalHost
     ? "http://192.168.1.217:8000"
-    : "https://supabase.guidotorres.mx";
+    : "https://api.guidotorres.mx";
   const DEFAULT_API = isLocalHost
     ? "http://192.168.1.217:3001"
     : "https://api.guidotorres.mx";

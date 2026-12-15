@@ -9,7 +9,7 @@
  */
 (function () {
   const PROD_ORIGIN = "https://www.guidotorres.mx";
-  const MAIN_REPO_KEYS = new Set(["video", "tools", "guestbook", "portal"]);
+  const MAIN_REPO_KEYS = new Set(["video", "tools", "guestbook", "portal", "stocks"]);
 
   const NAV_CATEGORIES = [
     {
@@ -82,6 +82,12 @@
           desc: "Private vault & server metrics",
           path: "portal/",
         },
+        {
+          key: "stocks",
+          title: "Stocks",
+          desc: "Private quant, GEX & valuation lab",
+          path: "stocks/",
+        },
       ],
     },
   ];
@@ -116,6 +122,7 @@
     if (path.startsWith("/remates-aguascalientes")) return "remates";
     if (path.startsWith("/guestbook")) return "guestbook";
     if (path.startsWith("/portal")) return "portal";
+    if (path.startsWith("/stocks")) return "stocks";
     if (path.startsWith("/blog/about")) return "about";
     if (path.startsWith("/blog")) return "blog";
     if (path.startsWith("/resume")) return "resume";

@@ -10,7 +10,7 @@
 
   const DEFAULT_URL = isLocalHost
     ? "http://192.168.1.217:8000"
-    : "https://supabase.guidotorres.mx";
+    : "https://api.guidotorres.mx";
 
   const statusDot = document.getElementById("gb-status-dot");
   const statusText = document.getElementById("gb-status-text");

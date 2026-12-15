@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stocks — Private Quant, GEX &amp; Valuation Lab | guidotorres.mx</title>
+    <meta
+      name="description"
+      content="Private Supabase-authenticated stock analysis, GEX profiles, options histograms, net flow, and fair valuation rainbow charts running on astrea."
+    />
+    <link rel="icon" href="/assets/logo.cf5d1a9d.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/site.css" />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"
+    ></script>
+    <script defer src="/js/site-nav.js"></script>
+    <script defer src="/js/stocks.js"></script>
+  </head>
+
+  <body>
+    <div class="ambient-backdrop" aria-hidden="true"></div>
+
+    <div id="page-container">
+      <site-nav active="stocks"></site-nav>
+
+      <main class="video-main">
+        <div class="video-shell" style="max-width: 1360px;">
+          <header class="video-header">
+            <div class="video-eyebrow">
+              <span class="video-dot" aria-hidden="true"></span>
+              <span>Supabase Auth · astrea Envoy Gateway</span>
+            </div>
+            <h1 class="video-title">
+              Private <span class="text-gradient">Quant Lab</span>
+            </h1>
+            <p class="video-subtitle">
+              Authenticated daily crisis views, 60/40 Candles + GEX + Net Flow,
+              options histograms, strategy backtests, and Fair Valuation Rainbow
+              charts powered by <code>astrea</code>.
+            </p>
+          </header>
+
+          <section class="gb-status-bar" aria-live="polite">
+            <div class="gb-status-pill">
+              <span class="gb-status-dot" id="st-status-dot"></span>
+              <span id="st-status-text">Checking session...</span>
+            </div>
+            <div class="gb-endpoint-row">
+              <button
+                type="button"
+                class="gb-mini-btn"
+                id="st-config-toggle"
+                aria-expanded="false"
+              >
+                Endpoint
+              </button>
+              <button
+                type="button"
+                class="gb-mini-btn"
+                id="st-signout-btn"
+                hidden
+              >
+                Sign out
+              </button>
+            </div>
+          </section>
+
+          <form class="gb-endpoint-drawer" id="st-endpoint-drawer" hidden>
+            <label for="st-sb-url">Gateway / Supabase URL:</label>
+            <div class="gb-endpoint-controls">
+              <input
+                type="url"
+                id="st-sb-url"
+                placeholder="https://api.guidotorres.mx"
+                required
+              />
+              <button type="submit" class="btn btn-primary">Save</button>
+              <button type="button" class="btn btn-secondary" id="st-url-reset">
+                Reset
+              </button>
+            </div>
+          </form>
+
+          <!-- Unauthenticated Gate -->
+          <section class="gb-card pt-auth-card" id="st-auth-view">
+            <div class="pt-auth-tabs">
+              <button
+                type="button"
+                class="gb-filter is-active"
+                id="st-tab-signin"
+              >
+                Sign In
+              </button>
+              <button type="button" class="gb-filter" id="st-tab-signup">
+                Create Account
+              </button>
+            </div>
+
+            <form class="gb-form" id="st-auth-form">
+              <div class="gb-field">
+                <label for="st-email">Email</label>
+                <input
+                  id="st-email"
+                  type="email"
+                  placeholder="you@example.com"
+                  required
+                />
+              </div>
+              <div class="gb-field">
+                <label for="st-password">Password</label>
+                <input
+                  id="st-password"
+                  type="password"
+                  minlength="6"
+                  placeholder="Minimum 6 characters"
+                  required
+                />
+              </div>
+              <button
+                type="submit"
+                class="btn btn-primary gb-submit"
+                id="st-auth-submit"
+              >
+                Sign In
+              </button>
+              <p
+                class="gb-form-feedback"
+                id="st-auth-feedback"
+                role="status"
+              ></p>
+            </form>
+          </section>
+
+          <!-- Authenticated Stock Analysis Embed -->
+          <section class="pt-protected" id="st-protected-view" hidden>
+            <div
+              class="gb-card"
+              style="padding: 0; overflow: hidden; border-radius: 16px;"
+            >
+              <iframe
+                id="st-embed-frame"
+                title="Stock Analysis Engine"
+                src="about:blank"
+                style="width: 100%; height: 860px; border: 0; display: block; background: #0f172a;"
+                loading="lazy"
+              ></iframe>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

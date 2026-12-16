@@ -375,6 +375,61 @@ site-nav *::after {
   }
 }
 
+.nav-auth-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: none;
+  background: var(--gradient-brand, linear-gradient(135deg, #f58a78 0%, #9477f5 100%));
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.nav-auth-btn:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.nav-auth-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.nav-auth-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.65);
+  flex-shrink: 0;
+}
+
+.nav-auth-email {
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nav-auth-signout {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.nav-auth-signout:hover .nav-dropdown-title {
+  color: #f87171;
+}
+
 @media print {
   site-nav,
   .site-nav {

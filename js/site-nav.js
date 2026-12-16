@@ -220,12 +220,50 @@
 
             <ul class="nav-links" id="nav-menu">
               ${groupsHtml}
+              <li class="nav-group nav-auth-item" id="nav-auth-item">
+                <button type="button" class="nav-auth-btn" id="nav-auth-signin">
+                  Sign in
+                </button>
+                <button
+                  class="nav-link nav-dropdown-trigger"
+                  id="nav-auth-trigger"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="nav-dropdown-auth"
+                  hidden
+                >
+                  <span class="nav-auth-dot" aria-hidden="true"></span>
+                  <span class="nav-auth-email" id="nav-auth-label">Account</span>
+                  ${CHEVRON_SVG}
+                </button>
+                <ul class="nav-dropdown" id="nav-dropdown-auth">
+                  <li>
+                    <a class="nav-dropdown-link" href="${isLocal && isSatelliteLocal ? `${PROD_ORIGIN}/stocks/` : `${prefix}stocks/`}">
+                      <span class="nav-dropdown-title">Quant Lab</span>
+                      <span class="nav-dropdown-desc">Stocks, GEX, Net Flow &amp; Valuation</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a class="nav-dropdown-link" href="${isLocal && isSatelliteLocal ? `${PROD_ORIGIN}/portal/` : `${prefix}portal/`}">
+                      <span class="nav-dropdown-title">Private Portal</span>
+                      <span class="nav-dropdown-desc">Private notes &amp; astrea metrics</span>
+                    </a>
+                  </li>
+                  <li>
+                    <button type="button" class="nav-dropdown-link nav-auth-signout" id="nav-auth-signout">
+                      <span class="nav-dropdown-title">Sign out</span>
+                      <span class="nav-dropdown-desc">End session across guidotorres.mx</span>
+                    </button>
+                  </li>
+                </ul>
+              </li>
             </ul>
           </div>
         </nav>
       `;
 
       this._bindEvents();
+      this._initAuth();
     }
 
     _bindEvents() {
@@ -364,6 +402,119 @@
           closeOverlay();
         }
       });
+    }
+
+    async _initAuth() {
+      const SUPABASE_ANON_KEY =
+        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYW5vbiIsImlzcyI6InN1cGFiYXNlIiwiaWF0IjoxNzk2MjMwMDk0LCJleHAiOjIxMTE1OTAwOTR9.3foyGCEt1XQpobPZf9H7b2nxK2odqsNizkx8bLVjU8g";
+      const SB_KEY = "guidotorres_supabase_url";
+      const isLocal =
+        window.location.hostname === "localhost" ||
+        window.location.hostname === "127.0.0.1" ||
+        window.location.hostname.startsWith("192.168.");
+      const DEFAULT_SB = isLocal
+        ? "http://192.168.1.217:8000"
+        : "https://api.guidotorres.mx";
+
+      const getSbUrl = () => {
+        const stored = localStorage.getItem(SB_KEY);
+        if (stored === "https://supabase.guidotorres.mx") {
+          localStorage.removeItem(SB_KEY);
+          return DEFAULT_SB;
+        }
+        return (stored || DEFAULT_SB).replace(/\/+$/, "");
+      };
+
+      const signInBtn = this.querySelector("#nav-auth-signin");
+      const authTrigger = this.querySelector("#nav-auth-trigger");
+      const authLabel = this.querySelector("#nav-auth-label");
+      const signOutBtn = this.querySelector("#nav-auth-signout");
+      if (!signInBtn || !authTrigger || !signOutBtn) return;
+
+      const updateNavAuthUI = (session) => {
+        const user = session && session.user;
+        signInBtn.hidden = Boolean(user);
+        authTrigger.hidden = !user;
+        if (user) {
+          const email = user.email || "Account";
+          authLabel.textContent = email.split("@")[0];
+          authTrigger.title = email;
+        }
+      };
+
+      const loadSupabaseSdk = () => {
+        if (window.supabase && window.supabase.createClient) {
+          return Promise.resolve(window.supabase);
+        }
+        if (window.__gtSupabaseLoadPromise) {
+          return window.__gtSupabaseLoadPromise;
+        }
+        window.__gtSupabaseLoadPromise = new Promise((resolve, reject) => {
+          const s = document.createElement("script");
+          s.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js";
+          s.async = true;
+          s.onload = () => resolve(window.supabase);
+          s.onerror = () => reject(new Error("Failed to load Supabase SDK"));
+          document.head.appendChild(s);
+        });
+        return window.__gtSupabaseLoadPromise;
+      };
+
+      const getClient = async () => {
+        if (window.__gtSupabaseClient) return window.__gtSupabaseClient;
+        const sb = await loadSupabaseSdk();
+        if (!sb || !sb.createClient) return null;
+        window.__gtSupabaseClient = sb.createClient(getSbUrl(), SUPABASE_ANON_KEY);
+        window.__gtSupabaseClient.auth.onAuthStateChange((_event, session) => {
+          updateNavAuthUI(session);
+          window.dispatchEvent(new CustomEvent("gt:auth-changed", { detail: { session } }));
+        });
+        return window.__gtSupabaseClient;
+      };
+
+      window.addEventListener("gt:auth-changed", (e) => {
+        if (e.detail && "session" in e.detail) {
+          updateNavAuthUI(e.detail.session);
+        }
+      });
+
+      signInBtn.addEventListener("click", async () => {
+        signInBtn.disabled = true;
+        try {
+          const client = await getClient();
+          if (!client) return;
+          const redirectTo = window.location.origin + window.location.pathname;
+          await client.auth.signInWithOAuth({
+            provider: "custom:cloudflare",
+            options: {
+              redirectTo,
+              scopes: "openid email profile",
+            },
+          });
+        } catch {
+          signInBtn.disabled = false;
+        }
+      });
+
+      signOutBtn.addEventListener("click", async () => {
+        try {
+          const client = await getClient();
+          if (client) await client.auth.signOut();
+        } finally {
+          updateNavAuthUI(null);
+          window.dispatchEvent(new CustomEvent("gt:auth-changed", { detail: { session: null } }));
+        }
+      });
+
+      try {
+        const client = await getClient();
+        if (client) {
+          const { data } = await client.auth.getSession();
+          updateNavAuthUI(data.session);
+        }
+      } catch {
+        // Keep Sign in button visible if offline
+      }
     }
   }
 

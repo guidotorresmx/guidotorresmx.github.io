@@ -85,11 +85,16 @@
     const { sb, api } = getUrls();
     sbUrlInput.value = sb;
     apiUrlInput.value = api;
+    if (window.__gtSupabaseClient) {
+      client = window.__gtSupabaseClient;
+      return client;
+    }
     if (!window.supabase || !window.supabase.createClient) {
       setStatus("error", "Supabase SDK failed to load");
       return null;
     }
     client = window.supabase.createClient(sb, SUPABASE_ANON_KEY);
+    window.__gtSupabaseClient = client;
     client.auth.onAuthStateChange((_event, session) => {
       if (session) renderAuthState(session);
     });
@@ -172,7 +177,18 @@
     } else {
       setStatus("pending", "Sign in required to access private content");
     }
+    window.dispatchEvent(new CustomEvent("gt:auth-changed", { detail: { session } }));
   };
+
+  window.addEventListener("gt:auth-changed", (e) => {
+    if (!e.detail || !("session" in e.detail)) return;
+    const nextSession = e.detail.session;
+    const nextToken = nextSession ? nextSession.access_token : "";
+    const prevToken = currentSession ? currentSession.access_token : "";
+    if (nextToken !== prevToken) {
+      renderAuthState(nextSession);
+    }
+  });
 
   if (cfOidcBtn) {
     cfOidcBtn.addEventListener("click", async () => {

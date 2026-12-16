@@ -95,16 +95,22 @@
       embedFrame.setAttribute("src", "about:blank");
       setStatus("pending", "Sign in required to access Stock Analysis Lab");
     }
+    window.dispatchEvent(new CustomEvent("gt:auth-changed", { detail: { session } }));
   };
 
   const initClient = () => {
     const sb = getGatewayUrl();
     sbUrlInput.value = sb;
+    if (window.__gtSupabaseClient) {
+      client = window.__gtSupabaseClient;
+      return client;
+    }
     if (!window.supabase || !window.supabase.createClient) {
       setStatus("error", "Supabase SDK failed to load");
       return null;
     }
     client = window.supabase.createClient(sb, SUPABASE_ANON_KEY);
+    window.__gtSupabaseClient = client;
     client.auth.onAuthStateChange((_event, session) => {
       currentSession = session;
       if (session) {
@@ -113,6 +119,16 @@
     });
     return client;
   };
+
+  window.addEventListener("gt:auth-changed", (e) => {
+    if (!e.detail || !("session" in e.detail)) return;
+    const nextSession = e.detail.session;
+    const nextToken = nextSession ? nextSession.access_token : "";
+    const prevToken = currentSession ? currentSession.access_token : "";
+    if (nextToken !== prevToken) {
+      renderAuthState(nextSession);
+    }
+  });
 
   window.addEventListener("message", (event) => {
     try {

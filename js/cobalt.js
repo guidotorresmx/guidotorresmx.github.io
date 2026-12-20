@@ -151,7 +151,22 @@
             videoQuality: qualitySelect.value,
           }),
         });
-        const payload = await resp.json().catch(() => ({}));
+        let payload = await resp.json().catch(() => ({}));
+        if (payload.status === "processing" && payload.job_id) {
+          resultEl.textContent = "Downloading & muxing on astrea...";
+          const jobId = payload.job_id;
+          while (payload.status === "processing") {
+            await new Promise((r) => setTimeout(r, 2500));
+            const poll = await fetch(`${sbUrl}/cobalt/v1/jobs/${encodeURIComponent(jobId)}`, {
+              headers: {
+                apikey: SUPABASE_ANON_KEY,
+                Authorization: `Bearer ${currentSession.access_token}`,
+                Accept: "application/json",
+              },
+            });
+            payload = await poll.json().catch(() => ({ status: "error", detail: "Polling failed" }));
+          }
+        }
         renderResult(payload);
       } catch (err) {
         resultEl.innerHTML = `<span style="color:#f58a78">${err.message}</span>`;

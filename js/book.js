@@ -10,9 +10,15 @@
 
   const DEFAULT_SB = isLocalHost
     ? "http://192.168.1.217:8000"
-    : "https://supabase.guidotorres.mx";
+    : "https://api.guidotorres.mx";
 
-  const sbUrl = (localStorage.getItem(SB_KEY) || DEFAULT_SB).replace(/\/$/, "");
+  const storedSb = localStorage.getItem(SB_KEY);
+  if (storedSb === "https://supabase.guidotorres.mx") {
+    localStorage.removeItem(SB_KEY);
+  }
+  const sbUrl = (
+    (storedSb && storedSb !== "https://supabase.guidotorres.mx" ? storedSb : DEFAULT_SB)
+  ).replace(/\/+$/, "");
   const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "America/Los_Angeles";
 
   const statusDot = document.getElementById("bk-status-dot");

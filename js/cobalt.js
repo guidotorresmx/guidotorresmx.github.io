@@ -10,13 +10,23 @@
 
   const DEFAULT_SB = isLocalHost
     ? "http://192.168.1.217:8000"
-    : "https://supabase.guidotorres.mx";
+    : "https://api.guidotorres.mx";
 
-  const sbUrl = (localStorage.getItem(SB_KEY) || DEFAULT_SB).replace(/\/$/, "");
+  const getGatewayUrl = () => {
+    const stored = localStorage.getItem(SB_KEY);
+    if (stored === "https://supabase.guidotorres.mx") {
+      localStorage.removeItem(SB_KEY);
+      return DEFAULT_SB;
+    }
+    return (stored || DEFAULT_SB).replace(/\/+$/, "");
+  };
+
+  const sbUrl = getGatewayUrl();
 
   const statusDot = document.getElementById("cb-status-dot");
   const statusText = document.getElementById("cb-status-text");
   const authGate = document.getElementById("cb-auth-gate");
+  const signInBtn = document.getElementById("cb-signin-btn");
   const appEl = document.getElementById("cb-app");
   const formEl = document.getElementById("cb-form");
   const urlInput = document.getElementById("cb-url");
@@ -25,11 +35,25 @@
   const submitBtn = document.getElementById("cb-submit");
   const resultEl = document.getElementById("cb-result");
 
+  let client = null;
   let currentSession = null;
 
-  function setStatus(ok, text) {
-    if (statusDot) statusDot.classList.toggle("is-online", ok);
+  function setStatus(state, text) {
+    if (statusDot) statusDot.className = `gb-status-dot is-${state}`;
     if (statusText) statusText.textContent = text;
+  }
+
+  function applySession(session) {
+    currentSession = session || null;
+    if (!currentSession) {
+      setStatus("off", "Not signed in");
+      authGate.hidden = false;
+      appEl.hidden = true;
+      return;
+    }
+    setStatus("ok", `Signed in as ${currentSession.user.email}`);
+    authGate.hidden = true;
+    appEl.hidden = false;
   }
 
   function renderResult(data) {
@@ -60,29 +84,45 @@
 
   async function init() {
     if (!window.supabase || !window.supabase.createClient) {
-      setStatus(false, "Supabase client failed to load.");
+      setStatus("err", "Supabase client failed to load.");
       return;
     }
 
-    const client = window.supabase.createClient(sbUrl, SUPABASE_ANON_KEY);
-    const { data } = await client.auth.getSession();
-    currentSession = data?.session || null;
+    client = window.__gtSupabaseClient || window.supabase.createClient(sbUrl, SUPABASE_ANON_KEY);
+    window.__gtSupabaseClient = client;
 
-    if (!currentSession) {
-      setStatus(false, "Not signed in");
-      authGate.hidden = false;
-      appEl.hidden = true;
-      return;
+    client.auth.onAuthStateChange((_event, session) => {
+      applySession(session);
+    });
+
+    window.addEventListener("gt:auth-changed", (e) => {
+      if (e.detail && "session" in e.detail) {
+        applySession(e.detail.session);
+      }
+    });
+
+    if (signInBtn) {
+      signInBtn.addEventListener("click", async () => {
+        signInBtn.disabled = true;
+        try {
+          const redirectTo = window.location.origin + window.location.pathname;
+          await client.auth.signInWithOAuth({
+            provider: "custom:cloudflare",
+            options: {
+              redirectTo,
+              scopes: "openid email profile",
+            },
+          });
+        } catch {
+          signInBtn.disabled = false;
+        }
+      });
     }
-
-    setStatus(true, `Signed in as ${currentSession.user.email}`);
-    authGate.hidden = true;
-    appEl.hidden = false;
 
     formEl.addEventListener("submit", async (e) => {
       e.preventDefault();
       const mediaUrl = urlInput.value.trim();
-      if (!mediaUrl) return;
+      if (!mediaUrl || !currentSession) return;
 
       submitBtn.disabled = true;
       resultEl.textContent = "Processing...";
@@ -109,6 +149,9 @@
         submitBtn.disabled = false;
       }
     });
+
+    const { data } = await client.auth.getSession();
+    applySession(data?.session || null);
   }
 
   document.addEventListener("DOMContentLoaded", init);

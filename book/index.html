@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book a Meeting | guidotorres.mx</title>
+    <meta
+      name="description"
+      content="Schedule an appointment directly on Guido Torres's Google Calendar using your guidotorres.mx account."
+    />
+    <link rel="icon" href="/assets/logo.cf5d1a9d.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/site.css" />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"
+    ></script>
+    <script defer src="/js/site-nav.js"></script>
+    <script defer src="/js/scrolling.js"></script>
+    <script defer src="/js/book.js"></script>
+    <style>
+      .book-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+        gap: 1.5rem;
+        margin-top: 1.25rem;
+      }
+      .book-slots {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+        gap: 0.6rem;
+        margin-top: 0.75rem;
+      }
+      .book-slot-btn {
+        padding: 0.55rem 0.65rem;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.04);
+        color: inherit;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.85rem;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+      .book-slot-btn:hover {
+        border-color: rgba(148, 119, 245, 0.7);
+        background: rgba(148, 119, 245, 0.14);
+      }
+      .book-slot-btn.is-selected {
+        border-color: #9477f5;
+        background: rgba(148, 119, 245, 0.28);
+        color: #fff;
+        font-weight: 600;
+      }
+      .book-input,
+      .book-textarea {
+        width: 100%;
+        padding: 0.65rem 0.8rem;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(10, 12, 20, 0.55);
+        color: inherit;
+        font-family: inherit;
+        font-size: 0.95rem;
+        margin-top: 0.35rem;
+        box-sizing: border-box;
+      }
+      .book-field {
+        margin-top: 0.9rem;
+      }
+      .book-field label {
+        display: block;
+        font-size: 0.85rem;
+        opacity: 0.82;
+      }
+      .book-msg {
+        margin-top: 0.9rem;
+        font-size: 0.9rem;
+      }
+      .book-item {
+        padding: 0.75rem 0.9rem;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.03);
+        margin-top: 0.65rem;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="ambient-backdrop" aria-hidden="true"></div>
+
+    <div id="page-container">
+      <site-nav active="book"></site-nav>
+
+      <main class="video-main">
+        <div class="video-shell">
+          <header class="video-header">
+            <div class="video-eyebrow">
+              <span class="video-dot" aria-hidden="true"></span>
+              <span>Supabase Auth · Google Calendar</span>
+            </div>
+            <h1 class="video-title">
+              Book a <span class="text-gradient">Meeting</span>
+            </h1>
+            <p class="video-subtitle">
+              Pick an available 30-minute slot on my calendar. Sign in with your
+              <code>guidotorres.mx</code> account to confirm and receive a
+              calendar invite.
+            </p>
+          </header>
+
+          <section class="gb-status-bar" aria-live="polite">
+            <div class="gb-status-pill">
+              <span class="gb-status-dot" id="bk-status-dot"></span>
+              <span id="bk-status-text">Checking session...</span>
+            </div>
+          </section>
+
+          <section class="gb-card" id="bk-auth-gate" hidden>
+            <h2 class="gb-card-title">Sign in required</h2>
+            <p style="opacity: 0.85; margin-top: 0.5rem">
+              Please sign in with your global <code>guidotorres.mx</code>
+              account to view your bookings and schedule a meeting.
+            </p>
+            <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1rem">
+              <a class="gb-mini-btn" href="/portal/">Go to Portal Login →</a>
+            </div>
+          </section>
+
+          <section class="book-grid" id="bk-app" hidden>
+            <div class="gb-card">
+              <h2 class="gb-card-title">1. Select Date &amp; Time</h2>
+              <p id="bk-tz-label" style="font-size: 0.85rem; opacity: 0.75; margin-top: 0.25rem"></p>
+              <div class="book-field">
+                <label for="bk-date">Date</label>
+                <input class="book-input" id="bk-date" type="date" />
+              </div>
+              <div class="book-field">
+                <label>Available 30-min slots</label>
+                <div class="book-slots" id="bk-slots"></div>
+              </div>
+            </div>
+
+            <div class="gb-card">
+              <h2 class="gb-card-title">2. Meeting Details</h2>
+              <form id="bk-form">
+                <div class="book-field">
+                  <label for="bk-title">Topic</label>
+                  <input
+                    class="book-input"
+                    id="bk-title"
+                    type="text"
+                    value="Meeting with Guido"
+                    required
+                  />
+                </div>
+                <div class="book-field">
+                  <label for="bk-notes">Notes (optional)</label>
+                  <textarea
+                    class="book-textarea"
+                    id="bk-notes"
+                    rows="3"
+                    placeholder="Agenda, links, or context..."
+                  ></textarea>
+                </div>
+                <div style="margin-top: 1rem">
+                  <button class="gb-mini-btn" id="bk-submit" type="submit" disabled>
+                    Confirm Appointment
+                  </button>
+                </div>
+                <p class="book-msg" id="bk-msg"></p>
+              </form>
+
+              <hr style="border-color: rgba(255, 255, 255, 0.1); margin: 1.5rem 0" />
+              <h3 class="gb-card-title" style="font-size: 1rem">Your Upcoming Bookings</h3>
+              <div id="bk-list" style="font-size: 0.9rem; opacity: 0.9">Loading...</div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

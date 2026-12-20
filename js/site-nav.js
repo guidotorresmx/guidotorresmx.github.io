@@ -9,7 +9,7 @@
  */
 (function () {
   const PROD_ORIGIN = "https://www.guidotorres.mx";
-  const MAIN_REPO_KEYS = new Set(["video", "tools", "guestbook", "portal", "stocks"]);
+  const MAIN_REPO_KEYS = new Set(["video", "tools", "guestbook", "portal", "stocks", "book"]);
 
   const NAV_CATEGORIES = [
     {
@@ -88,6 +88,12 @@
           desc: "Private quant, GEX & valuation lab",
           path: "stocks/",
         },
+        {
+          key: "book",
+          title: "Book",
+          desc: "Schedule a 1:1 meeting",
+          path: "book/",
+        },
       ],
     },
   ];
@@ -123,6 +129,7 @@
     if (path.startsWith("/guestbook")) return "guestbook";
     if (path.startsWith("/portal")) return "portal";
     if (path.startsWith("/stocks")) return "stocks";
+    if (path.startsWith("/book")) return "book";
     if (path.startsWith("/blog/about")) return "about";
     if (path.startsWith("/blog")) return "blog";
     if (path.startsWith("/resume")) return "resume";

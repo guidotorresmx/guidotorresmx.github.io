@@ -23,7 +23,7 @@
     ></script>
     <script defer src="/js/site-nav.js"></script>
     <script defer src="/js/scrolling.js"></script>
-    <script defer src="/js/downloader.js?v=1"></script>
+    <script defer src="/js/downloader.js?v=2"></script>
     <style>
       .cb-form {
         display: flex;
@@ -51,24 +51,49 @@
       .cb-input {
         width: 100%;
       }
+      .cb-input--sm {
+        width: 120px;
+      }
+      .cb-adv {
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.02);
+        padding: 0.65rem 0.9rem;
+      }
+      .cb-adv summary {
+        cursor: pointer;
+        font-size: 0.9rem;
+        font-weight: 500;
+        opacity: 0.85;
+        user-select: none;
+      }
+      .cb-adv-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 0.9rem;
+        margin-top: 0.9rem;
+        padding-top: 0.85rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .cb-field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        font-size: 0.85rem;
+      }
+      .cb-field > label {
+        opacity: 0.75;
+      }
+      .cb-check {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        font-size: 0.9rem;
+        cursor: pointer;
+      }
       .cb-result {
         margin-top: 1rem;
         font-size: 0.92rem;
-      }
-      .cb-picker {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-        gap: 0.75rem;
-        margin-top: 0.75rem;
-      }
-      .cb-picker-item {
-        padding: 0.7rem 0.85rem;
-        border-radius: 10px;
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        background: rgba(255, 255, 255, 0.03);
-        display: flex;
-        flex-direction: column;
-        gap: 0.45rem;
       }
     </style>
   </head>
@@ -119,22 +144,118 @@
                 autocomplete="off"
                 required
               />
+
               <div class="cb-row">
                 <select class="cb-select" id="cb-mode" aria-label="Download mode">
-                  <option value="auto" selected>Auto (Video + Audio)</option>
+                  <option value="auto" selected>Video + Audio</option>
                   <option value="audio">Audio only</option>
                   <option value="mute">Video only (Muted)</option>
                 </select>
+
                 <select class="cb-select" id="cb-quality" aria-label="Video quality">
                   <option value="max">Max quality</option>
+                  <option value="2160">2160p (4K)</option>
+                  <option value="1440">1440p</option>
                   <option value="1080" selected>1080p</option>
                   <option value="720">720p</option>
                   <option value="480">480p</option>
                 </select>
+
+                <select class="cb-select" id="cb-video-format" aria-label="Video format">
+                  <option value="mp4_h264" selected>MP4 (H.264)</option>
+                  <option value="mp4">MP4 (Best codec)</option>
+                  <option value="mkv">MKV</option>
+                  <option value="webm">WEBM</option>
+                </select>
+
+                <select class="cb-select" id="cb-audio-format" aria-label="Audio format" hidden>
+                  <option value="mp3" selected>MP3</option>
+                  <option value="m4a">M4A</option>
+                  <option value="opus">OPUS</option>
+                  <option value="wav">WAV</option>
+                </select>
+
                 <button class="gb-mini-btn" id="cb-submit" type="submit">
                   Download
                 </button>
               </div>
+
+              <details class="cb-adv" id="cb-advanced">
+                <summary>Advanced options</summary>
+                <div class="cb-adv-grid">
+                  <div class="cb-field">
+                    <label>Clip / Trim (MM:SS)</label>
+                    <div class="cb-row" style="gap: 0.5rem">
+                      <input
+                        class="cb-input cb-input--sm"
+                        id="cb-clip-start"
+                        type="text"
+                        placeholder="00:00"
+                        aria-label="Clip start time"
+                      />
+                      <span style="opacity: 0.6">to</span>
+                      <input
+                        class="cb-input cb-input--sm"
+                        id="cb-clip-end"
+                        type="text"
+                        placeholder="01:30"
+                        aria-label="Clip end time"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="cb-field">
+                    <label for="cb-sponsorblock">SponsorBlock</label>
+                    <select class="cb-select" id="cb-sponsorblock">
+                      <option value="off" selected>Off</option>
+                      <option value="sponsor">Remove sponsors</option>
+                      <option value="all">Remove all non-content</option>
+                    </select>
+                  </div>
+
+                  <div class="cb-field">
+                    <label for="cb-custom-name">Custom filename (optional)</label>
+                    <input
+                      class="cb-input"
+                      id="cb-custom-name"
+                      type="text"
+                      placeholder="my-clip"
+                    />
+                  </div>
+
+                  <div class="cb-field" id="cb-subs-field">
+                    <label>Subtitles</label>
+                    <div class="cb-row" style="gap: 0.6rem">
+                      <label class="cb-check">
+                        <input type="checkbox" id="cb-embed-subs" />
+                        <span>Embed</span>
+                      </label>
+                      <input
+                        class="cb-input cb-input--sm"
+                        id="cb-sub-lang"
+                        type="text"
+                        value="en"
+                        placeholder="en,es"
+                        aria-label="Subtitle language"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="cb-field">
+                    <label>File tags</label>
+                    <div class="cb-row" style="gap: 0.9rem; padding-top: 0.35rem">
+                      <label class="cb-check">
+                        <input type="checkbox" id="cb-embed-meta" checked />
+                        <span>Metadata</span>
+                      </label>
+                      <label class="cb-check">
+                        <input type="checkbox" id="cb-embed-thumb" />
+                        <span>Thumbnail</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </details>
             </form>
             <div class="cb-result" id="cb-result"></div>
           </section>

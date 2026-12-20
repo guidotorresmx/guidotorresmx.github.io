@@ -32,6 +32,17 @@
   const urlInput = document.getElementById("cb-url");
   const modeSelect = document.getElementById("cb-mode");
   const qualitySelect = document.getElementById("cb-quality");
+  const videoFormatSelect = document.getElementById("cb-video-format");
+  const audioFormatSelect = document.getElementById("cb-audio-format");
+  const clipStartInput = document.getElementById("cb-clip-start");
+  const clipEndInput = document.getElementById("cb-clip-end");
+  const sponsorBlockSelect = document.getElementById("cb-sponsorblock");
+  const customNameInput = document.getElementById("cb-custom-name");
+  const subsField = document.getElementById("cb-subs-field");
+  const embedSubsCheck = document.getElementById("cb-embed-subs");
+  const subLangInput = document.getElementById("cb-sub-lang");
+  const embedMetaCheck = document.getElementById("cb-embed-meta");
+  const embedThumbCheck = document.getElementById("cb-embed-thumb");
   const submitBtn = document.getElementById("cb-submit");
   const resultEl = document.getElementById("cb-result");
 
@@ -41,6 +52,14 @@
   function setStatus(state, text) {
     if (statusDot) statusDot.className = `gb-status-dot is-${state}`;
     if (statusText) statusText.textContent = text;
+  }
+
+  function syncModeControls() {
+    const isAudio = modeSelect.value === "audio";
+    qualitySelect.hidden = isAudio;
+    videoFormatSelect.hidden = isAudio;
+    audioFormatSelect.hidden = !isAudio;
+    if (subsField) subsField.hidden = isAudio;
   }
 
   function applySession(session) {
@@ -74,20 +93,6 @@
       return;
     }
 
-    if (data.status === "picker" && Array.isArray(data.picker)) {
-      const items = data.picker
-        .map(
-          (item, idx) =>
-            `<div class="cb-picker-item">
-              <span style="opacity:0.75;font-size:0.82rem">${item.type || "media"} #${idx + 1}</span>
-              <a class="gb-mini-btn" href="${item.url}" target="_blank" rel="noopener noreferrer">Download ↗</a>
-            </div>`
-        )
-        .join("");
-      resultEl.innerHTML = `<div class="cb-picker">${items}</div>`;
-      return;
-    }
-
     const errCode = data?.error?.code || data?.detail || data?.status || "Unknown error";
     resultEl.innerHTML = `<span style="color:#f58a78">${errCode}</span>`;
   }
@@ -97,6 +102,9 @@
       setStatus("err", "Supabase client failed to load.");
       return;
     }
+
+    syncModeControls();
+    modeSelect.addEventListener("change", syncModeControls);
 
     client = window.__gtSupabaseClient || window.supabase.createClient(sbUrl, SUPABASE_ANON_KEY);
     window.__gtSupabaseClient = client;
@@ -149,11 +157,21 @@
             url: mediaUrl,
             downloadMode: modeSelect.value,
             videoQuality: qualitySelect.value,
+            videoFormat: videoFormatSelect.value,
+            audioFormat: audioFormatSelect.value,
+            clipStart: clipStartInput.value.trim(),
+            clipEnd: clipEndInput.value.trim(),
+            sponsorBlock: sponsorBlockSelect.value,
+            customName: customNameInput.value.trim(),
+            embedSubs: embedSubsCheck.checked,
+            subLang: subLangInput.value.trim() || "en",
+            embedMetadata: embedMetaCheck.checked,
+            embedThumbnail: embedThumbCheck.checked,
           }),
         });
         let payload = await resp.json().catch(() => ({}));
         if (payload.status === "processing" && payload.job_id) {
-          resultEl.textContent = "Downloading & muxing on astrea...";
+          resultEl.textContent = "Downloading & processing on astrea...";
           const jobId = payload.job_id;
           while (payload.status === "processing") {
             await new Promise((r) => setTimeout(r, 2500));

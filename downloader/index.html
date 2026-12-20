@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Downloader | guidotorres.mx</title>
+    <meta
+      name="description"
+      content="Private media downloader running on astrea behind Supabase Auth."
+    />
+    <link rel="icon" href="/assets/logo.cf5d1a9d.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/site.css" />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"
+    ></script>
+    <script defer src="/js/site-nav.js"></script>
+    <script defer src="/js/scrolling.js"></script>
+    <script defer src="/js/downloader.js?v=1"></script>
+    <style>
+      .cb-form {
+        display: flex;
+        flex-direction: column;
+        gap: 0.9rem;
+        margin-top: 0.75rem;
+      }
+      .cb-row {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .cb-input,
+      .cb-select {
+        padding: 0.65rem 0.85rem;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(10, 12, 20, 0.55);
+        color: inherit;
+        font-family: inherit;
+        font-size: 0.95rem;
+        box-sizing: border-box;
+      }
+      .cb-input {
+        width: 100%;
+      }
+      .cb-result {
+        margin-top: 1rem;
+        font-size: 0.92rem;
+      }
+      .cb-picker {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 0.75rem;
+        margin-top: 0.75rem;
+      }
+      .cb-picker-item {
+        padding: 0.7rem 0.85rem;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.03);
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="ambient-backdrop" aria-hidden="true"></div>
+
+    <div id="page-container">
+      <site-nav active="downloader"></site-nav>
+
+      <main class="video-main">
+        <div class="video-shell">
+          <header class="video-header">
+            <h1 class="video-title">
+              Media <span class="text-gradient">Downloader</span>
+            </h1>
+          </header>
+
+          <section class="gb-status-bar" aria-live="polite">
+            <div class="gb-status-pill">
+              <span class="gb-status-dot" id="cb-status-dot"></span>
+              <span id="cb-status-text">Checking session...</span>
+            </div>
+          </section>
+
+          <section class="gb-card" id="cb-auth-gate" hidden>
+            <h2 class="gb-card-title">Sign in required</h2>
+            <p style="opacity: 0.85; margin-top: 0.5rem">
+              Sign in with your global <code>guidotorres.mx</code> account to
+              use the private media downloader.
+            </p>
+            <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1rem">
+              <button class="gb-mini-btn" id="cb-signin-btn" type="button">
+                Sign in with Cloudflare →
+              </button>
+              <a class="gb-mini-btn" href="/portal/">Portal Login</a>
+            </div>
+          </section>
+
+          <section class="gb-card" id="cb-app" hidden>
+            <h2 class="gb-card-title">Download Media</h2>
+            <form class="cb-form" id="cb-form">
+              <input
+                class="cb-input"
+                id="cb-url"
+                type="url"
+                placeholder="https://..."
+                autocomplete="off"
+                required
+              />
+              <div class="cb-row">
+                <select class="cb-select" id="cb-mode" aria-label="Download mode">
+                  <option value="auto" selected>Auto (Video + Audio)</option>
+                  <option value="audio">Audio only</option>
+                  <option value="mute">Video only (Muted)</option>
+                </select>
+                <select class="cb-select" id="cb-quality" aria-label="Video quality">
+                  <option value="max">Max quality</option>
+                  <option value="1080" selected>1080p</option>
+                  <option value="720">720p</option>
+                  <option value="480">480p</option>
+                </select>
+                <button class="gb-mini-btn" id="cb-submit" type="submit">
+                  Download
+                </button>
+              </div>
+            </form>
+            <div class="cb-result" id="cb-result"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

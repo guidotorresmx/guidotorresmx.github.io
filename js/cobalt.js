@@ -56,11 +56,21 @@
     appEl.hidden = false;
   }
 
+  function triggerDownload(url, filename) {
+    const a = document.createElement("a");
+    a.href = url;
+    if (filename) a.download = filename;
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+
   function renderResult(data) {
     if (data.status === "tunnel" || data.status === "redirect") {
       const label = data.filename ? `Download ${data.filename}` : "Download file";
-      resultEl.innerHTML = `<a class="gb-mini-btn" href="${data.url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`;
-      window.open(data.url, "_blank", "noopener,noreferrer");
+      resultEl.innerHTML = `<a class="gb-mini-btn" href="${data.url}"${data.filename ? ` download="${data.filename}"` : ""}>${label}</a>`;
+      triggerDownload(data.url, data.filename);
       return;
     }
 

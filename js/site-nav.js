@@ -9,7 +9,7 @@
  */
 (function () {
   const PROD_ORIGIN = "https://www.guidotorres.mx";
-  const MAIN_REPO_KEYS = new Set(["video", "tools", "guestbook", "portal", "stocks", "book"]);
+  const MAIN_REPO_KEYS = new Set(["video", "tools", "guestbook", "portal", "stocks", "book", "cobalt"]);
 
   const NAV_CATEGORIES = [
     {
@@ -94,6 +94,12 @@
           desc: "Schedule a 1:1 meeting",
           path: "book/",
         },
+        {
+          key: "cobalt",
+          title: "Cobalt",
+          desc: "Private media downloader",
+          path: "cobalt/",
+        },
       ],
     },
   ];
@@ -130,6 +136,7 @@
     if (path.startsWith("/portal")) return "portal";
     if (path.startsWith("/stocks")) return "stocks";
     if (path.startsWith("/book")) return "book";
+    if (path.startsWith("/cobalt")) return "cobalt";
     if (path.startsWith("/blog/about")) return "about";
     if (path.startsWith("/blog")) return "blog";
     if (path.startsWith("/resume")) return "resume";
